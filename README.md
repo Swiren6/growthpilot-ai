@@ -119,7 +119,7 @@ use UUID primary keys and timestamps, foreign keys, indexes and check constraint
 ### With Docker (recommended)
 
 ```bash
-git clone https://github.com/<your-username>/growthpilot-ai.git
+git clone https://github.com/Swiren6/growthpilot-ai.git
 cd growthpilot-ai
 cp .env.example .env          # optional: add an Anthropic, OpenAI or OpenRouter key
 docker compose up --build
