@@ -203,7 +203,7 @@ All screenshots are of the running application with the synthetic dataset and th
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Backend (62 tests, 93% coverage) | `cd backend && pytest --cov=app` | KPI formulas and edge cases, statistics against SciPy references, CSV validation and injection, analytics signal detection, providers and retries, timeouts, every API endpoint, autonomy gates, the orchestrator at all three levels, and an end-to-end growth loop over HTTP that checks the next strategist run retrieves the new lesson |
+| Backend (63 tests, 94% coverage) | `cd backend && pytest --cov=app` | KPI formulas and edge cases, statistics against SciPy references, CSV validation and injection, analytics signal detection, providers and retries, timeouts, every API endpoint, autonomy gates, the orchestrator at all three levels, and an end-to-end growth loop over HTTP that checks the next strategist run retrieves the new lesson |
 | Agent evals (59 checks) | `cd backend && python -m app.evals.suite` | The 8 evaluation categories plus experiment statistics → `reports/eval_report.md` ([latest run](docs/eval-report.md)) |
 | Frontend (18 tests) | `cd frontend && npm test` | Formatters, UI primitives, growth loop, CI chart, impact range, client-side compliance rules, API client error handling |
 | Browser E2E (4 tests) | `cd frontend && npx playwright test` (stack running) | Every page renders; analyze → hypothesize → blocked at level 1 → level 2 → edit variant → approve → simulate → evaluate → lesson; creative compliance; upload, filter, compare, delete |
