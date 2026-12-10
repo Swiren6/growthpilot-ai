@@ -198,7 +198,7 @@ function Evaluation({ stats, summary, recommendation, lessonId }: { stats: Exper
     <Panel title={<span className="flex items-center gap-2">Statistical evaluation <Badge tone={tone}>{stats.decision}</Badge></span>}>
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
         <div>
-          <div className="num grid grid-cols-2 gap-4 sm:grid-cols-4 [&>div]:min-w-0">
+          <div className="num grid grid-cols-2 gap-x-6 gap-y-4 2xl:grid-cols-4 [&_p.text-lg]:whitespace-nowrap">
             <div><p className="text-xs text-ink-faint">Relative lift</p><p className="text-lg font-semibold">{pct(stats.relative_lift_pct, 1)}</p></div>
             <div><p className="text-xs text-ink-faint">Absolute change</p><p className="text-lg font-semibold">{stats.absolute_diff_pct_points.toFixed(3)} pts</p></div>
             <div><p className="text-xs text-ink-faint">p-value</p><p className="text-lg font-semibold" title={String(stats.p_value)}>{pValue(stats.p_value)}</p></div>
