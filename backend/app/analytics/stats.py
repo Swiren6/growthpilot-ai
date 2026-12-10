@@ -54,7 +54,7 @@ def two_proportion_test(c_conv: int, c_n: int, v_conv: int, v_n: int) -> dict:
     pooled = (c_conv + v_conv) / (c_n + v_n)
     se_pooled = math.sqrt(pooled * (1 - pooled) * (1 / c_n + 1 / v_n))
     z = (pv - pc) / se_pooled if se_pooled > 0 else 0.0
-    p_value = 2 * (1 - norm.cdf(abs(z))) if se_pooled > 0 else 1.0
+    p_value = 2 * norm.sf(abs(z)) if se_pooled > 0 else 1.0  # sf avoids 1-cdf underflow to 0
     se_diff = math.sqrt(pc * (1 - pc) / c_n + pv * (1 - pv) / v_n)
     zc = norm.ppf(1 - ALPHA / 2)
     diff = pv - pc
