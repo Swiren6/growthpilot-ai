@@ -355,9 +355,10 @@ def build_evaluator(ctx: dict) -> dict:
     decision = s["decision"]
     lift = s["relative_lift_pct"]
     ci = s["ci_95_absolute_pct"]
+    p_txt = "p < 0.001" if s["p_value"] < 0.001 else f"p = {s['p_value']:.3f}"
     base = (f"Control converted at {s['control']['rate_pct']}% (n={s['control']['visitors']:,}) and the variant at "
             f"{s['variant']['rate_pct']}% (n={s['variant']['visitors']:,}), a relative lift of {lift}% "
-            f"(95% CI for the absolute difference: {ci[0]} to {ci[1]} points; p = {s['p_value']}).")
+            f"(95% CI for the absolute difference: {ci[0]} to {ci[1]} points; {p_txt}).")
     if decision == "supported":
         summary = base + " The difference is statistically significant and the test reached its planned sample " \
                          "size, so the result supports the hypothesis."
@@ -372,7 +373,7 @@ def build_evaluator(ctx: dict) -> dict:
         rec = "Do not roll out. Extend the test to the required sample size or test a bolder change."
         title = f"Inconclusive: {e['hypothesis_title']}"[:150]
     lesson = (f"Experiment '{e['name']}' on {e.get('channel') or 'the campaign'} tested: {e['hypothesis_title']}. "
-              f"Outcome: {decision.replace('_', ' ')}; relative lift {lift}% with p = {s['p_value']} "
+              f"Outcome: {decision.replace('_', ' ')}; relative lift {lift}% with {p_txt} "
               f"(simulated data). {rec}")
     return {"summary": summary, "recommendation": rec, "lesson_title": title, "lesson_content": lesson,
             "tags": [t for t in [e.get("channel"), e.get("primary_kpi"), decision] if t]}
