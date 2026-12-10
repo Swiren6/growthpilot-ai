@@ -1,0 +1,30 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { background: #0E1526; color: #E6EAF2; }
+body { font-feature-settings: "tnum" 1, "ss02" 1; -webkit-font-smoothing: antialiased; }
+.num { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid #5B8CFF; outline-offset: 2px; border-radius: 4px; }
+
+::selection { background: #5B8CFF55; }
+* { scrollbar-color: #36405E transparent; scrollbar-width: thin; }
+
+@layer components {
+  .input {
+    @apply w-full rounded-control border border-line bg-navy-deep px-3 py-2 text-sm text-ink placeholder:text-ink-faint
+           focus:border-signal focus:outline-none;
+  }
+  .label { @apply mb-1.5 block text-sm text-ink-muted; }
+}
+
+@keyframes loop-pulse { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+.loop-active { animation: loop-pulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

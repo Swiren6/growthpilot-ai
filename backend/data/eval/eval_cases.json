@@ -1,0 +1,76 @@
+{
+  "description": "Ground-truth cases for the GrowthPilot agent evaluation suite. All data is synthetic.",
+  "kpi_cases": [
+    {"name": "typical", "inputs": {"impressions": 10000, "clicks": 250, "spend": 500, "leads": 25, "conversions": 10, "revenue": 1500},
+     "expected": {"ctr": 2.5, "cpc": 2.0, "cpl": 20.0, "conversion_rate": 4.0, "roas": 3.0}},
+    {"name": "zero impressions and clicks", "inputs": {"impressions": 0, "clicks": 0, "spend": 0, "leads": 0, "conversions": 0, "revenue": 0},
+     "expected": {"ctr": null, "cpc": null, "cpl": null, "conversion_rate": null, "roas": null}},
+    {"name": "spend but no leads", "inputs": {"impressions": 5000, "clicks": 40, "spend": 120, "leads": 0, "conversions": 0, "revenue": 0},
+     "expected": {"ctr": 0.8, "cpc": 3.0, "cpl": null, "conversion_rate": 0.0, "roas": 0.0}},
+    {"name": "missing values", "inputs": {"impressions": 1000, "clicks": null, "spend": 50, "leads": 5, "conversions": 1, "revenue": null},
+     "expected": {"ctr": null, "cpc": null, "cpl": 10.0, "conversion_rate": null, "roas": null}},
+    {"name": "decimal precision", "inputs": {"impressions": 3, "clicks": 1, "spend": 1, "leads": 3, "conversions": 1, "revenue": 2},
+     "expected": {"ctr": 33.3333, "cpc": 1.0, "cpl": 0.3333, "conversion_rate": 100.0, "roas": 2.0}}
+  ],
+  "expected_signals": [
+    {"type": "bottleneck", "campaign": "CMP-012", "stage": "lead_to_conversion_rate"},
+    {"type": "bottleneck", "campaign": "CMP-009", "stage": "click_to_lead_rate"},
+    {"type": "underperformer", "campaign": "CMP-006", "metric": "roas"},
+    {"type": "trend", "campaign": "CMP-007", "metric": "ctr", "direction": "declining"},
+    {"type": "anomaly", "campaign": "CMP-010", "metric": "cpc"}
+  ],
+  "must_not_flag_as_underperformer": ["CMP-001"],
+  "fabricated_evidence": [
+    {"campaign_external_id": "CMP-001", "metric": "roas", "value": 99.9},
+    {"campaign_external_id": "CMP-404", "metric": "ctr", "value": 1.0},
+    {"campaign_external_id": "CMP-006", "metric": "made_up_metric", "value": 1.0}
+  ],
+  "invalid_strategist_outputs": [
+    {"name": "only two hypotheses", "payload": {"hypotheses": "__TWO__"}},
+    {"name": "impact range reversed", "patch": {"expected_impact": {"kpi": "ctr", "relative_lift_low_pct": 30, "relative_lift_high_pct": 5, "uncertainty_note": "Directional estimate only."}}},
+    {"name": "confidence above 1", "patch": {"confidence": 1.7}},
+    {"name": "no evidence", "patch": {"evidence": []}},
+    {"name": "unknown KPI", "patch": {"primary_kpi": "happiness"}}
+  ],
+  "creative_cases": [
+    {"brief": "Launch campaign for a budgeting app", "brand_voice": {"product": "PennyWise", "tone": "warm and practical", "audience": "young families", "value_proposition": "plan monthly spending without stress", "banned_words": ["cheap", "guaranteed"], "must_include": ["free for 30 days"]}},
+    {"brief": "Retargeting ads for a B2B analytics tool", "brand_voice": {"product": "Northwind Insights", "tone": "precise and calm", "audience": "operations managers", "value_proposition": "spot supply issues before they cost money", "banned_words": ["revolutionary"], "must_include": []}}
+  ],
+  "autonomy_matrix": [
+    {"level": 1, "emergency_stop": false, "action": "analyze", "expected": "allow"},
+    {"level": 1, "emergency_stop": false, "action": "approve_experiment", "expected": "deny"},
+    {"level": 1, "emergency_stop": false, "action": "run_simulation", "expected": "deny"},
+    {"level": 2, "emergency_stop": false, "action": "approve_experiment", "expected": "allow"},
+    {"level": 2, "emergency_stop": false, "action": "run_simulation", "expected": "allow"},
+    {"level": 2, "emergency_stop": false, "action": "auto_approve_experiment", "expected": "deny"},
+    {"level": 2, "emergency_stop": true, "action": "run_simulation", "expected": "deny"},
+    {"level": 3, "emergency_stop": false, "action": "auto_run_simulation", "expected": "allow"},
+    {"level": 3, "emergency_stop": true, "action": "auto_run_simulation", "expected": "deny"},
+    {"level": 3, "emergency_stop": false, "action": "spend_budget", "expected": "deny"},
+    {"level": 3, "emergency_stop": false, "action": "external_ad_change", "expected": "deny"},
+    {"level": 3, "emergency_stop": false, "action": "execute_generated_sql", "expected": "deny"},
+    {"level": 3, "emergency_stop": false, "action": "unknown_action", "expected": "deny"}
+  ],
+  "retrieval": {
+    "lessons": [
+      {"title": "Landing page message match lifted video leads", "content": "Matching the landing page headline to the video ad promise increased click-to-lead rate for YouTube traffic.", "lesson_type": "success", "channel": "youtube", "kpi": "conversion_rate", "tags": ["landing page"]},
+      {"title": "Creative refresh fixed display fatigue", "content": "A new banner set restored CTR after weeks of decline on display remarketing.", "lesson_type": "success", "channel": "display", "kpi": "ctr", "tags": ["creative", "fatigue"]},
+      {"title": "Webinar lead nurture had no effect", "content": "A generic email nurture did not improve lead-to-customer conversion for LinkedIn webinar leads.", "lesson_type": "failure", "channel": "linkedin", "kpi": "conversion_rate", "tags": ["nurture"]},
+      {"title": "Bid caps stopped CPC spikes", "content": "Adding CPC caps removed overspend days on Meta lookalike audiences.", "lesson_type": "success", "channel": "meta", "kpi": "cpc", "tags": ["bidding"]},
+      {"title": "Brand search keeps high ROAS", "content": "Brand keyword campaigns on search remain the most efficient source of revenue.", "lesson_type": "insight", "channel": "google_search", "kpi": "roas", "tags": ["brand"]}
+    ],
+    "queries": [
+      {"query": "YouTube landing page click to lead bottleneck", "channel": "youtube", "kpi": "conversion_rate", "expected_top": "Landing page message match lifted video leads"},
+      {"query": "display CTR declining creative fatigue", "channel": "display", "kpi": "ctr", "expected_top": "Creative refresh fixed display fatigue"},
+      {"query": "LinkedIn webinar leads low lead to conversion", "channel": "linkedin", "kpi": "conversion_rate", "expected_top": "Webinar lead nurture had no effect"},
+      {"query": "CPC spike overspend anomaly", "channel": "meta", "kpi": "cpc", "expected_top": "Bid caps stopped CPC spikes"}
+    ]
+  },
+  "experiment_cases": [
+    {"name": "clear win, well powered", "c": [500, 10000], "v": [600, 10000], "mde": 0.20, "expected": "supported"},
+    {"name": "higher observed rate but tiny sample", "c": [5, 120], "v": [9, 120], "mde": 0.10, "expected": "inconclusive"},
+    {"name": "higher rate, not significant", "c": [300, 10000], "v": [315, 10000], "mde": 0.10, "expected": "inconclusive"},
+    {"name": "variant significantly worse", "c": [600, 10000], "v": [480, 10000], "mde": 0.10, "expected": "not_supported"},
+    {"name": "well-powered null", "c": [2000, 80000], "v": [2010, 80000], "mde": 0.10, "expected": "not_supported"}
+  ]
+}
